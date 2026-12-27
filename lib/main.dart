@@ -5,6 +5,7 @@ import 'services/store_controller.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = StoreController.instance;
+  await store.loadProducts();
   await store.recordVisitor();
   await store.refreshOrdersCount();
 
@@ -15,7 +16,6 @@ class PetfastApp extends StatelessWidget {
   final StoreController store;
 
   const PetfastApp({super.key, required this.store});
-  
 
   @override
   Widget build(BuildContext context) {

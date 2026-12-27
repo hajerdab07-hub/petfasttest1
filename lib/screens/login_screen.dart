@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'بيانات الدخول غير صحيحة (المستخدم: admin / كلمة المرور: 123456)',
+            'بيانات الدخول غير صحيحة',
           ),
         ),
       );
@@ -125,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           borderRadius: BorderRadius.circular(25),
                         ),
                         child: const Text(
-                          'Staff',
+                          'Admin',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: navy,

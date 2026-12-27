@@ -167,11 +167,12 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
               children: [
                 Text(
                   '${widget.category.toUpperCase()} PARADISE',
-                  style: const TextStyle(
-                    color: navy,
+                  style: TextStyle(
+                    color: _accentColor == navy ? lime : navy,
                     fontWeight: FontWeight.w900,
                     fontSize: 17,
                   ),
+
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -328,14 +329,16 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                                 icon: isFav
                                     ? Icons.favorite
                                     : Icons.favorite_border,
-                                iconColor: isFav ? Colors.redAccent : navy,
+                                                                iconColor: isFav
+                                    ? Colors.redAccent
+                                    : (_accentColor == navy ? lime : navy),
                                 onTap: () => _toggleFavorite(product.id),
                               ),
                               const SizedBox(width: 12),
                               _CircleActionButton(
                                 color: _accentColor,
                                 icon: Icons.add_shopping_cart_outlined,
-                                iconColor: navy,
+                               iconColor: _accentColor == navy ? lime : navy,
                                 onTap: () => _handleAddToCart(product),
                               ),
                             ],

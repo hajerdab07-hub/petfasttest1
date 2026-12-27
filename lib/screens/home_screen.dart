@@ -233,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w900,
-                              color: Color.from(alpha: 1, red: 0.039, green: 0.18, blue: 0.275),
+                              color: Color(0xFF0A2E46),
                               height: 1.15,
                             ),
                           ),
@@ -274,7 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: const EdgeInsets.only(left: 12, right: 42),
                           alignment: Alignment.centerLeft,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF1F2421),
+                            color: const Color(0xFF0A2E46),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: const Text(
@@ -437,8 +437,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-            ),
-          ),
+            ),          ),
         ),
         const SizedBox(height: 24),
         const Divider(color: lime, thickness: 1.2),
@@ -887,8 +886,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // قسم القطط
           _buildCategoryBannerAndGrid(
-            title: 'CAT\nPARADISE',
-            subtitle: 'WE HAVE EVERY THING YOU NEED',
+            title: 'CAT\nPARADISE',            subtitle: 'WE HAVE EVERY THING YOU NEED',
             bgColor: navy,
             titleColor: lime,
             subtitleColor: Colors.white70,
@@ -977,9 +975,11 @@ class _HomeScreenState extends State<HomeScreen> {
             onProfileTap: () => _openScreen(
               LoginScreen(store: widget.store),
             ),
-            onAdminTap: () => _openScreen(
-              AdminDashboardScreen(store: widget.store),
-            ),
+            onAdminTap: widget.store.isAdmin
+                ? () => _openScreen(
+                      AdminDashboardScreen(store: widget.store),
+                    )
+                : null,
             onAboutTap: _showAboutDialog,
           ),
           body: SingleChildScrollView(

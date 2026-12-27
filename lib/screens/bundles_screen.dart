@@ -19,7 +19,7 @@ class _BundlesScreenState extends State<BundlesScreen> {
       '-5%',
       '1,794 LYD',
       '1,699 LYD',
-      'images/cat.jpg',
+      'images/bundle_sheba.png',
       'Bundles',
     ],
     [
@@ -27,7 +27,7 @@ class _BundlesScreenState extends State<BundlesScreen> {
       '-11%',
       '900 LYD',
       '800 LYD',
-      'images/cat.jpg',
+      'images/bundle_gourmet.png',
       'Bundles',
     ],
     [
@@ -35,7 +35,7 @@ class _BundlesScreenState extends State<BundlesScreen> {
       '-9%',
       '440 LYD',
       '400 LYD',
-      'images/pharmacy.jpg',
+     'images/bundle_queen.png',
       'Bundles',
     ],
     [
@@ -43,7 +43,7 @@ class _BundlesScreenState extends State<BundlesScreen> {
       '-15%',
       '650 LYD',
       '550 LYD',
-      'images/dog.jpg',
+      'images/bundle_puppy.png',
       'Bundles',
     ],
   ];
@@ -181,7 +181,7 @@ class _BundlesScreenState extends State<BundlesScreen> {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(12),
                               child: Image.asset(
-                                'images/panner.jpg',
+                                'images/bundle_banner.png',
                                 height: 100,
                                 width: double.infinity,
                                 fit: BoxFit.cover,

@@ -77,6 +77,26 @@ class StoreController extends ChangeNotifier {
       category: 'Pharmacy',
       imagePath: 'images/prod_pharm_flea_tick.png',
     ),
+    StoreProduct(id: 'p9', name: 'Cat Grooming Kit', price: 80,
+        category: 'Cat', imagePath: 'images/prod_cat_grooming.png'),
+    StoreProduct(id: 'p10', name: 'Cat Supplies', price: 90,
+        category: 'Cat', imagePath: 'images/prod_cat_supplies.png'),
+    StoreProduct(id: 'p11', name: 'Cat Treats', price: 45,
+        category: 'Cat', imagePath: 'images/prod_cat_treat.png'),
+    StoreProduct(id: 'p12', name: 'Dog Cleaning Set', price: 70,
+        category: 'Dog', imagePath: 'images/prod_dog_cleaning.png'),
+    StoreProduct(id: 'p13', name: 'Dog Grooming Kit', price: 85,
+        category: 'Dog', imagePath: 'images/prod_dog_grooming.png'),
+    StoreProduct(id: 'p14', name: 'Dog Supplies', price: 100,
+        category: 'Dog', imagePath: 'images/prod_dog_supplies.png'),
+    StoreProduct(id: 'p15', name: 'Pet Dental Care', price: 60,
+        category: 'Pharmacy', imagePath: 'images/prod_pharm_dental.png'),
+    StoreProduct(id: 'p16', name: 'Heartworm Care', price: 120,
+        category: 'Pharmacy', imagePath: 'images/prod_pharm_heartworm.png'),
+    StoreProduct(id: 'p17', name: 'Pet Medical Supplies', price: 75,
+        category: 'Pharmacy', imagePath: 'images/prod_pharm_medical.png'),
+    StoreProduct(id: 'p18', name: 'Pet Vitamins', price: 110,
+        category: 'Pharmacy', imagePath: 'images/prod_pharm_vitamins.png'),
   ];
 
   final List<StoreProduct> products = List<StoreProduct>.from(_defaultProducts);
@@ -103,24 +123,18 @@ class StoreController extends ChangeNotifier {
   }
 
   Future<void> loadProducts() async {
-    final rows = await OrdersDatabase.instance.fetchProducts();
-    if (rows.isEmpty) {
-      for (final p in _defaultProducts) {
-        await OrdersDatabase.instance.upsertProduct(
-          id: p.id,
-          name: p.name,
-          price: p.price,
-          category: p.category,
-          imagePath: p.imagePath,
-          discountPercent: p.discountPercent,
-        );
-      }
-      products
-        ..clear()
-        ..addAll(_defaultProducts);
-      notifyListeners();
-      return;
+    for (final p in _defaultProducts) {
+      await OrdersDatabase.instance.seedProduct({
+        'id': p.id,
+        'name': p.name,
+        'price': p.price,
+        'category': p.category,
+        'image_path': p.imagePath,
+        'discount_percent': p.discountPercent,
+      });
     }
+    final List<Map<String, Object?>> rows =
+        await OrdersDatabase.instance.fetchProducts();
 
     final loaded = rows.map((row) {
       final product = StoreProduct(
@@ -164,8 +178,7 @@ class StoreController extends ChangeNotifier {
   }) {
     if (targetRole == 'admin') {
       final validAdmin =
-          (username.trim() == adminUsername && password.trim() == adminPassword) ||
-              (username.trim().isEmpty && password.trim().isEmpty);
+          (username.trim() == adminUsername && password.trim() == adminPassword);
       if (!validAdmin) return false;
     }
     role = targetRole;
@@ -350,19 +363,18 @@ class StoreController extends ChangeNotifier {
     );
 
     for (final item in snapshotItems) {
-      await OrdersDatabase.instance.upsertProduct(
+      await OrdersDatabase.instance.insertHiddenProductIfMissing(
         id: item.product.id,
         name: item.product.name,
         price: item.product.price,
         category: item.product.category,
         imagePath: item.product.imagePath,
-        discountPercent: item.product.discountPercent,
       );
       await OrdersDatabase.instance.insertOrderItem(
         orderId: orderId,
         productId: item.product.id,
         quantity: item.quantity,
-        unitPrice: item.product.price,
+        unitPrice: item.product.effectivePrice,
       );
     }
 
